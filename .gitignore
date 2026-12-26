@@ -1,0 +1,13 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local Hugging Face Whisper weights (~500 MB)
+models/
+
+# Personal voice recordings
+recordings/
+*.wav
+*.mp3
+*.m4a
