@@ -7,8 +7,8 @@ import sounddevice as sd
 import soundfile as sf
 from faster_whisper import WhisperModel
 
-# Keep all models and recordings strictly on D:
-BASE_DIR = r"D:\adity\OneDrive\Documents\Desk\voicehelper"
+# Store models and recordings relative to the script's directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 os.environ["HF_HOME"] = os.path.join(BASE_DIR, "models")
 RECORDINGS_DIR = os.path.join(BASE_DIR, "recordings")
 
@@ -45,7 +45,6 @@ def load_wav_as_16k_mono(audio_path: str) -> np.ndarray:
     if audio.ndim > 1:
         audio = np.mean(audio, axis=1)
     if sr != SAMPLE_RATE:
-        # Linear resample if an external file is not 16 kHz
         duration = len(audio) / sr
         target_len = int(duration * SAMPLE_RATE)
         audio = np.interp(
